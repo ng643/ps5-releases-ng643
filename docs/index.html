@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PS5 releases - ng643</title>
+  <meta name="description" content="Community PS5 14.10 TestKit builds of kstuff-ng and ShadowMountPlus, with checksums, source links, and licenses.">
+  <link rel="canonical" href="https://ng643.github.io/ps5-releases-ng643/">
+  <meta property="og:title" content="PS5 releases - ng643">
+  <meta property="og:description" content="Community PS5 14.10 TestKit builds of kstuff-ng and ShadowMountPlus.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ng643.github.io/ps5-releases-ng643/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#downloads">Skip to downloads</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="PS5 releases home">
+        <span class="brand-mark" aria-hidden="true">ng</span>
+        <span>ps5 releases</span>
+      </a>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#downloads">Downloads</a>
+        <a href="#tested">Tested setup</a>
+        <a href="#source">Source</a>
+        <a class="nav-github" href="https://github.com/ng643/ps5-releases-ng643" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow">PS5 14.10 TestKit</p>
+      <h1 id="hero-title">Community PS5 builds</h1>
+      <p class="lead">
+        Two builds I use on my PS5 running firmware 14.10 on TestKit hardware. Both are based on
+        GPL-3.0 projects, and each one links back to the exact source it was built from.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#downloads">Download builds</a>
+        <a class="button button-quiet" href="https://github.com/ng643/ps5-releases-ng643" rel="noopener">View repository</a>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <aside class="notice" role="note">
+        <strong>Read this first.</strong>
+        These files are only for an already jailbroken PS5 running firmware 14.10 TestKit. Keep the console
+        offline and do not update its firmware. A stock console cannot use these builds, and there is no
+        exploit or Sony code in this repository.
+      </aside>
+    </div>
+
+    <section class="section wrap" id="downloads" aria-labelledby="downloads-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Downloads</p>
+          <h2 id="downloads-title">Pick a build</h2>
+        </div>
+        <a class="text-link" href="downloads/SHA256SUMS.txt" rel="noopener">SHA256SUMS.txt</a>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <p class="card-kicker">Kernel and ShellCore payload</p>
+              <h3>kstuff-ng</h3>
+            </div>
+            <span class="badge">14.10 TestKit</span>
+          </div>
+          <p class="card-copy">
+            FPKG and FSELF loading support. This build is PR #3 on top of the
+            <code>feat/14.00-no-tf</code> branch and adds the mprotect syscall hook on the no-TF path.
+            Load this first.
+          </p>
+          <div class="file-meta">
+            <div class="meta-row">
+              <span class="label">File</span>
+              <code class="filename">kstuff_p3_1410_mprotect_pr.elf</code>
+            </div>
+            <div class="meta-row">
+              <span class="label">Size</span>
+              <span>2,062,904 bytes</span>
+            </div>
+            <div class="meta-row meta-row-stack">
+              <span class="label">SHA-256</span>
+              <code class="hash">be2bab9519086636a41bc2d1fd12b544043155127c3e0785d686d09205145721</code>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="button button-primary" href="downloads/kstuff_p3_1410_mprotect_pr.elf" download>Download ELF</a>
+            <a class="button button-quiet" href="https://github.com/ng643/kstuff-ng/commit/8aadb4e482df618f8949e314275dda166a1bf063" rel="noopener">Source commit</a>
+          </div>
+          <p class="card-foot">
+            <a href="https://github.com/mja00/kstuff-ng/pull/3" rel="noopener">PR #3</a>
+            <span aria-hidden="true">/</span>
+            <a href="downloads/sources/kstuff-ng-8aadb4e-source.tar.gz">Source archive</a>
+            <span aria-hidden="true">/</span>
+            <a href="licenses/kstuff-ng-LICENSE">GPL-3.0</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <p class="card-kicker">Background game mounter</p>
+              <h3>ShadowMountPlus</h3>
+            </div>
+            <span class="badge">14.10 TestKit</span>
+          </div>
+          <p class="card-copy">
+            Discovers and registers game folders and images, and runs the ShadowMount+ library interface
+            on port 10101. This is <span class="mono-inline">v1.7beta12-10-gc6c6b2</span> with the 14.10 TestKit
+            ShellCore offsets and hook support added in PR #261. Load it after kstuff-ng.
+          </p>
+          <div class="file-meta">
+            <div class="meta-row">
+              <span class="label">File</span>
+              <code class="filename">ShadowMountPlus-1.7beta12-10-gc6c6b2-FW14.10-TestKit.elf</code>
+            </div>
+            <div class="meta-row">
+              <span class="label">Size</span>
+              <span>3,532,232 bytes</span>
+            </div>
+            <div class="meta-row meta-row-stack">
+              <span class="label">SHA-256</span>
+              <code class="hash">fbf7fdf1ddd11dd1a4004cd5b3dd5c4dba064f5d8e29d4c33797f7572f78b319</code>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="button button-primary" href="downloads/ShadowMountPlus-1.7beta12-10-gc6c6b2-FW14.10-TestKit.elf" download>Download ELF</a>
+            <a class="button button-quiet" href="https://github.com/ng643/ShadowMountPlus/commit/c6c6b2271d6f8b56b224f58cda3bccd74d406e62" rel="noopener">Source commit</a>
+          </div>
+          <p class="card-foot">
+            <a href="https://github.com/drakmor/ShadowMountPlus/pull/261" rel="noopener">PR #261</a>
+            <span aria-hidden="true">/</span>
+            <a href="downloads/sources/ShadowMountPlus-c6c6b22-source.tar.gz">Source archive</a>
+            <span aria-hidden="true">/</span>
+            <a href="licenses/ShadowMountPlus-LICENSE">GPL-3.0</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="tested" aria-labelledby="tested-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Tested setup</p>
+          <h2 id="tested-title">What these were tested on</h2>
+        </div>
+      </div>
+      <div class="setup-grid">
+        <div class="setup-item">
+          <span class="label">Console</span>
+          <strong>PS5, firmware 14.10, TestKit</strong>
+          <p>These builds were made and tested against this exact firmware and kit. Other firmware and kit types are not covered.</p>
+        </div>
+        <div class="setup-item">
+          <span class="label">Load order</span>
+          <strong>kstuff-ng, then ShadowMountPlus</strong>
+          <p>Send both with your existing ELF loader. Wait for the <code>FPKG patch installed successfully</code> message from kstuff-ng before loading ShadowMountPlus.</p>
+        </div>
+        <div class="setup-item">
+          <span class="label">Checked</span>
+          <strong>fPKG launch and folder mounting</strong>
+          <p>The pair was checked with a fake-package homebrew title, the ShadowMountPlus web interface, and a folder-based game.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="source" aria-labelledby="source-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Source and licenses</p>
+          <h2 id="source-title">Where these binaries came from</h2>
+        </div>
+      </div>
+      <div class="source-panel">
+        <p>
+          kstuff-ng and ShadowMountPlus are both licensed under GPL-3.0. The exact source for each binary is
+          available in my forks and in the source archives linked above. Copies of the license files and
+          third-party notices are included in those archives.
+        </p>
+        <ul class="source-list">
+          <li>
+            <strong>kstuff-ng</strong>
+            <span>by EchoStretch and contributors, with my PR #3 on top of the 14.00 no-TF branch.</span>
+            <a href="https://github.com/ng643/kstuff-ng/tree/pr/no-tf-mprotect" rel="noopener">Fork branch</a>
+            <a href="https://github.com/mja00/kstuff-ng" rel="noopener">Project repo</a>
+          </li>
+          <li>
+            <strong>ShadowMountPlus</strong>
+            <span>by Drakmor and contributors, with my 14.10 TestKit offsets in PR #261 on top of the 1.7 branch.</span>
+            <a href="https://github.com/ng643/ShadowMountPlus/tree/pr/14.10-shellcore-offsets" rel="noopener">Fork branch</a>
+            <a href="https://github.com/drakmor/ShadowMountPlus" rel="noopener">Project repo</a>
+          </li>
+        </ul>
+        <p class="small">
+          Also see <a href="https://github.com/ng643/ps5-releases-ng643/blob/main/SOURCE.md" rel="noopener">SOURCE.md</a>,
+          <a href="https://github.com/ng643/ps5-releases-ng643/blob/main/docs/licenses/THIRD_PARTY_NOTICES.md" rel="noopener">third-party notices</a>,
+          and the <a href="https://github.com/ng643/ps5-releases-ng643" rel="noopener">repository</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Maintained by Rithik Janarthanan <a href="https://github.com/ng643" rel="noopener">@ng643</a>.</p>
+      <p>Not affiliated with Sony Interactive Entertainment, EchoStretch, mja00, or Drakmor. Use at your own risk.</p>
+    </div>
+  </footer>
+</body>
+</html>
