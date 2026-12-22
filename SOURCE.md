@@ -2,9 +2,9 @@
 
 These notes map each binary in `docs/downloads/` to the exact source it was built from. Both projects are GPL-3.0.
 
-## kstuff-ng
+## kstuff-ng WarbandWaker
 
-- Binary: `docs/downloads/kstuff_p3_1410_mprotect_pr.elf`
+- Binary: `docs/downloads/kstuff-ng_WarbandWaker.elf`
 - Source commit: [`8aadb4e482df618f8949e314275dda166a1bf063`](https://github.com/ng643/kstuff-ng/commit/8aadb4e482df618f8949e314275dda166a1bf063) on branch `pr/no-tf-mprotect`
 - Base branch: `feat/14.00-no-tf` at `8823d2308273b7bfbac85cbf9fc6e7c2935ded5a` in `mja00/kstuff-ng`
 - Pull request: https://github.com/mja00/kstuff-ng/pull/3
