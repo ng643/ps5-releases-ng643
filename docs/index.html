@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PS5 releases - ng643</title>
-  <meta name="description" content="Community PS5 14.10 TestKit builds of kstuff-ng and ShadowMountPlus, with checksums, source links, and licenses.">
+  <meta name="description" content="PS5 builds of kstuff-ng for firmware 14.00 and 14.10, and ShadowMountPlus for 14.10 TestKit, with checksums, source links, and licenses.">
   <link rel="canonical" href="https://ng643.github.io/ps5-releases-ng643/">
   <meta property="og:title" content="PS5 releases - ng643">
-  <meta property="og:description" content="Community PS5 14.10 TestKit builds of kstuff-ng and ShadowMountPlus.">
+  <meta property="og:description" content="PS5 builds of kstuff-ng for firmware 14.00 and 14.10, and ShadowMountPlus for 14.10 TestKit.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ng643.github.io/ps5-releases-ng643/">
   <link rel="stylesheet" href="styles.css">
@@ -23,7 +23,7 @@
       </a>
       <nav class="nav" aria-label="Page sections">
         <a href="#downloads">Downloads</a>
-        <a href="#tested">Tested setup</a>
+        <a href="#tested">Compatibility</a>
         <a href="#source">Source</a>
         <a class="nav-github" href="https://github.com/ng643/ps5-releases-ng643" rel="noopener">GitHub</a>
       </nav>
@@ -32,11 +32,12 @@
 
   <main>
     <section class="hero wrap" aria-labelledby="hero-title">
-      <p class="eyebrow">PS5 14.10 TestKit</p>
+      <p class="eyebrow">PS5 14.00 and 14.10</p>
       <h1 id="hero-title">Community PS5 builds</h1>
       <p class="lead">
-        Two builds I use on my PS5 running firmware 14.10 on TestKit hardware. Both are based on
-        GPL-3.0 projects, and each one links back to the exact source it was built from.
+        Two builds based on GPL-3.0 projects. kstuff-ng works on firmware 14.00 and 14.10, while the
+        ShadowMountPlus build is only for firmware 14.10 on TestKit hardware. Each download links
+        back to the exact source it was built from.
       </p>
       <div class="hero-actions">
         <a class="button button-primary" href="#downloads">Download builds</a>
@@ -47,7 +48,8 @@
     <div class="wrap">
       <aside class="notice" role="note">
         <strong>Read this first.</strong>
-        These files are only for an already jailbroken PS5 running firmware 14.10 TestKit. Keep the console
+        These files are only for an already jailbroken PS5. kstuff-ng works on firmware 14.00 and 14.10.
+        ShadowMountPlus is only for firmware 14.10 TestKit and does not work on 14.00. Keep the console
         offline and do not update its firmware. A stock console cannot use these builds, and there is no
         exploit or Sony code in this repository.
       </aside>
@@ -69,12 +71,12 @@
               <p class="card-kicker">Kernel and ShellCore payload</p>
               <h3>kstuff-ng</h3>
             </div>
-            <span class="badge">14.10 TestKit</span>
+            <span class="badge">14.00 and 14.10</span>
           </div>
           <p class="card-copy">
             FPKG and FSELF loading support. This build is PR #3 on top of the
             <code>feat/14.00-no-tf</code> branch and adds the mprotect syscall hook on the no-TF path.
-            Load this first.
+            Works on firmware 14.00 and 14.10. Load this first.
           </p>
           <div class="file-meta">
             <div class="meta-row">
@@ -109,12 +111,13 @@
               <p class="card-kicker">Background game mounter</p>
               <h3>ShadowMountPlus</h3>
             </div>
-            <span class="badge">14.10 TestKit</span>
+            <span class="badge">14.10 TestKit only</span>
           </div>
           <p class="card-copy">
             Discovers and registers game folders and images, and runs the ShadowMount+ library interface
             on port 10101. This is <span class="mono-inline">v1.7beta12-10-gc6c6b2</span> with the 14.10 TestKit
-            ShellCore offsets and hook support added in PR #261. Load it after kstuff-ng.
+            ShellCore offsets and hook support added in PR #261. This build is for 14.10 TestKit only and
+            does not work on 14.00. Load it after kstuff-ng.
           </p>
           <div class="file-meta">
             <div class="meta-row">
@@ -148,15 +151,15 @@
     <section class="section wrap" id="tested" aria-labelledby="tested-title">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Tested setup</p>
-          <h2 id="tested-title">What these were tested on</h2>
+          <p class="eyebrow">Compatibility</p>
+          <h2 id="tested-title">What works where</h2>
         </div>
       </div>
       <div class="setup-grid">
         <div class="setup-item">
-          <span class="label">Console</span>
-          <strong>PS5, firmware 14.10, TestKit</strong>
-          <p>These builds were made and tested against this exact firmware and kit. Other firmware and kit types are not covered.</p>
+          <span class="label">Firmware</span>
+          <strong>kstuff-ng on 14.00 and 14.10, ShadowMountPlus on 14.10 TestKit</strong>
+          <p>kstuff-ng works on 14.00 as well as 14.10 TestKit. ShadowMountPlus is built for 14.10 TestKit only and does not work on 14.00.</p>
         </div>
         <div class="setup-item">
           <span class="label">Load order</span>
@@ -166,7 +169,7 @@
         <div class="setup-item">
           <span class="label">Checked</span>
           <strong>fPKG launch and folder mounting</strong>
-          <p>The pair was checked with a fake-package homebrew title, the ShadowMountPlus web interface, and a folder-based game.</p>
+          <p>On 14.10 TestKit the pair was checked with a fake-package homebrew title, the ShadowMountPlus web interface, and a folder-based game.</p>
         </div>
       </div>
     </section>

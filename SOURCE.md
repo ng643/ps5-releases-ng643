@@ -12,6 +12,7 @@ These notes map each binary in `docs/downloads/` to the exact source it was buil
 - Submodule revisions included in the source archive: BearSSL `7bea48e5e850ab4cafbe68d3765cdaba13a86d6f`, ISA-L Crypto `e9560ce0820aad17961adba4b2d76a747f803ef6`
 - Toolchain: PS5 Payload SDK
 - Configuration: the upstream `feat/14.00-no-tf` defaults, with the no-TF P3/P2 flag set used for the tested build
+- Compatibility: works on PS5 firmware 14.00 and 14.10 TestKit
 
 ## ShadowMountPlus
 
@@ -22,6 +23,7 @@ These notes map each binary in `docs/downloads/` to the exact source it was buil
 - Source archive: `docs/downloads/sources/ShadowMountPlus-c6c6b22-source.tar.gz`
 - Toolchain: PS5 Payload SDK from pacbrew
 - Configuration: upstream `1.7` build, with the 14.10 TestKit ShellCore offsets and version check from the PR
+- Compatibility: PS5 firmware 14.10 TestKit only, does not work on 14.00
 
 ## Licenses
 

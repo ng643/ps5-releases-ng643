@@ -1,6 +1,6 @@
 # ps5-releases-ng643
 
-Download page and release files for the PS5 14.10 TestKit builds I use on my console.
+Download page and release files for the PS5 builds I use on my console.
 
 **Live site:** https://ng643.github.io/ps5-releases-ng643/
 
@@ -8,19 +8,20 @@ Download page and release files for the PS5 14.10 TestKit builds I use on my con
 
 | Build | File | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| kstuff-ng, PR #3 no-TF with mprotect hook | [`kstuff_p3_1410_mprotect_pr.elf`](docs/downloads/kstuff_p3_1410_mprotect_pr.elf) | 2,062,904 bytes | `be2bab9519086636a41bc2d1fd12b544043155127c3e0785d686d09205145721` |
-| ShadowMountPlus, v1.7beta12-10-gc6c6b2 with 14.10 TestKit offsets, PR #261 | [`ShadowMountPlus-1.7beta12-10-gc6c6b2-FW14.10-TestKit.elf`](docs/downloads/ShadowMountPlus-1.7beta12-10-gc6c6b2-FW14.10-TestKit.elf) | 3,532,232 bytes | `fbf7fdf1ddd11dd1a4004cd5b3dd5c4dba064f5d8e29d4c33797f7572f78b319` |
+| kstuff-ng, PR #3 no-TF with mprotect hook, works on 14.00 and 14.10 | [`kstuff_p3_1410_mprotect_pr.elf`](docs/downloads/kstuff_p3_1410_mprotect_pr.elf) | 2,062,904 bytes | `be2bab9519086636a41bc2d1fd12b544043155127c3e0785d686d09205145721` |
+| ShadowMountPlus, v1.7beta12-10-gc6c6b2 with 14.10 TestKit offsets, PR #261, 14.10 TestKit only | [`ShadowMountPlus-1.7beta12-10-gc6c6b2-FW14.10-TestKit.elf`](docs/downloads/ShadowMountPlus-1.7beta12-10-gc6c6b2-FW14.10-TestKit.elf) | 3,532,232 bytes | `fbf7fdf1ddd11dd1a4004cd5b3dd5c4dba064f5d8e29d4c33797f7572f78b319` |
 
 Checksums for the binaries and source archives are in [`docs/downloads/SHA256SUMS.txt`](docs/downloads/SHA256SUMS.txt).
 
-## Tested setup
+## Compatibility and tested setup
 
-- PS5 firmware 14.10, TestKit hardware
+- kstuff-ng works on PS5 firmware 14.00 and 14.10 TestKit
+- ShadowMountPlus is built for PS5 firmware 14.10 TestKit only and does not work on 14.00
 - Load `kstuff_p3_1410_mprotect_pr.elf` first and wait for `FPKG patch installed successfully`
 - Load `ShadowMountPlus-1.7beta12-10-gc6c6b2-FW14.10-TestKit.elf` second
-- Checked with a fake-package homebrew title, ShadowMountPlus library registration, and a folder-based game
+- On 14.10 TestKit the pair was checked with a fake-package homebrew title, ShadowMountPlus library registration, and a folder-based game
 
-Other firmware versions and kit types are not covered by these builds. Use them only on an already jailbroken console, keep the console offline, and do not update firmware.
+Use these builds only on an already jailbroken console, keep the console offline, and do not update firmware.
 
 ## Source and license
 
