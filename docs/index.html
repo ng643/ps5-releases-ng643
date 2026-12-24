@@ -215,6 +215,29 @@
             Includes <code>deploy_to_ps5.py</code>, <code>lapy.elf</code>, <code>lapy-manifest.json</code>, <code>README.txt</code>, and <code>lapy</code> license.
           </p>
         </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <p class="card-kicker">Full runtime kit pre-patched</p>
+              <h3>Playden kit 0.42 ready to drop in</h3>
+            </div>
+            <span class="badge">No kit download</span>
+          </div>
+          <p class="card-copy">Official Playden runtime kit <code>0.42</code> (covers 14.00, 14.10, 14.20, 14.22, 14.23) with the fixed per-game <code>lapy.elf</code>, <code>lapy-manifest.json</code> and <code>manifest.json</code> already replaced inside. Unzip and upload the <code>playden-kit</code> folder into <code>/data/playden/kits/</code> — Playden never downloads the kit itself. Manifest sha matches our patched <code>FAKE77031</code> pin.</p>
+          <div class="file-meta">
+            <div class="meta-row"><span class="label">File</span><span><code>playden-kit-0.42-14xx-patched.zip</code></span></div>
+            <div class="meta-row"><span class="label">Size</span><span>466,984,046 bytes</span></div>
+            <div class="meta-row"><span class="label">SHA-256</span><code class="hash">893fa30a773118e0fd9e31bc0e33108b274e0f16b559de7ca29d8ec1e806626b</code></div>
+          </div>
+          <div class="card-actions">
+            <a class="button button-primary" href="https://github.com/ng643/ps5-releases-ng643/releases/download/playden-14.00-lapyfix/playden-kit-0.42-14xx-patched.zip">Download pre-patched kit (.zip)</a>
+            <a class="button button-quiet" href="https://github.com/ng643/ps5-releases-ng643/releases/download/playden-14.00-lapyfix/SHA256SUMS.txt">SHA256SUMS</a>
+          </div>
+          <p class="card-foot">
+            Includes <code>README-INSTALL.txt</code> and tiny <code>fix_modes.py</code> permission checker outside the kit folder.
+          </p>
+        </article>
       </div>
 
       <div class="source-panel">
@@ -223,6 +246,10 @@
           <li>
             <strong>Prerequisites on PS5</strong>
             <span>Jailbroken 14.00 console kept offline from Sony updates. kstuff running (load kstuff first and wait for <code>FPKG patch installed successfully</code>), <strong>elfldr on port 9021</strong>, ShadowMountPlus loaded, and an FTP server running (<code>zftpd</code> port <code>2121</code> or port <code>2120</code>).</span>
+          </li>
+          <li>
+            <strong>Drop-in pre-patched kit (no kit download, no Python helper script):</strong>
+            <span>Download <code>playden-kit-0.42-14xx-patched.zip</code> and unzip on your PC. Upload the <code>playden-kit</code> folder into <code>/data/playden/kits/</code> via FTP (rename any old <code>playden-kit</code> to <code>playden-kit.old</code> first). Then run <code>python fix_modes.py &lt;PS5_IP&gt;</code> from the zip once (~3s, sets <code>0755</code> on the 238 executable files over FTP and verifies all 4,366 file sizes and lapy hashes until it prints <code>KIT VERIFIED - READY</code>). Also overwrite <code>lapy.elf</code> in existing <code>/data/homebrew/FAKE78xxx/</code> folders with the kit's <code>titles/any-title-38dc2c4/lapy.elf</code> (<code>0755</code>). Use with our patched <code>FAKE77031</code> — its kit manifest pin (<code>81ba2492...</code>) already matches this kit, so Playden marks it up to date.</span>
           </li>
           <li>
             <strong>Already have Playden + kit installed?</strong>

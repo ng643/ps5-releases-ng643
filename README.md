@@ -21,6 +21,7 @@ Release: https://github.com/ng643/ps5-releases-ng643/releases/tag/playden-14.00-
 | --- | ---: | --- |
 | [`Playden-FAKE77031-folder.zip`](https://github.com/ng643/ps5-releases-ng643/releases/download/playden-14.00-lapyfix/Playden-FAKE77031-folder.zip) (`FAKE77031/` folder for `/data/homebrew`) | 60,703,137 bytes | `06aa3bd45fe32ff664bb6db9942aa1882af9b4dc8195d71834319b388dec0581` |
 | [`Playden-kit-lapy-fix.zip`](https://github.com/ng643/ps5-releases-ng643/releases/download/playden-14.00-lapyfix/Playden-kit-lapy-fix.zip) (patches installed kit over FTP in ~20s via `deploy_to_ps5.py`) | 55,689 bytes | `4e69bbfc0e2cd77b084de32bc4ecf1854308f8f3fa2bc114ab9daa06d1a7a9bd` |
+| [`playden-kit-0.42-14xx-patched.zip`](https://github.com/ng643/ps5-releases-ng643/releases/download/playden-14.00-lapyfix/playden-kit-0.42-14xx-patched.zip) (full pre-patched runtime kit `playden-kit/` folder to drop into `/data/playden/kits/`, plus `fix_modes.py`) | 466,984,046 bytes | `893fa30a773118e0fd9e31bc0e33108b274e0f16b559de7ca29d8ec1e806626b` |
 
 Fixes Playden 14.00 game tiles crashing with `SIGSYS` / `helper_errno=54` / `per-game-bootstrap` while Playden itself opens fine. Per-game `lapy.elf` and Playden's stock `lapy.elf` / `title-remover.elf` / `self-update-relaunch.elf` were built against pre-v0.45 SDK and exited before `main()` on 14.00.
 
