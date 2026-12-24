@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PS5 releases - ng643</title>
-  <meta name="description" content="PS5 builds of kstuff-ng for firmware 14.00 and 14.10, and ShadowMountPlus for 14.10 TestKit, with checksums, source links, and licenses.">
+  <meta name="description" content="PS5 builds of kstuff-ng for firmware 14.00 and 14.10, ShadowMountPlus, Playden 14.00 lapy fixes, and FGNG 14.23 frame generation builds, with checksums, source links, and licenses.">
   <link rel="canonical" href="https://ng643.github.io/ps5-releases-ng643/">
   <meta property="og:title" content="PS5 releases - ng643">
   <meta property="og:description" content="PS5 builds of kstuff-ng for firmware 14.00 and 14.10, and ShadowMountPlus for 14.10 TestKit.">
@@ -23,6 +23,8 @@
       </a>
       <nav class="nav" aria-label="Page sections">
         <a href="#downloads">Downloads</a>
+        <a href="#playden">Playden</a>
+        <a href="#fgng">FGNG</a>
         <a href="#tested">Compatibility</a>
         <a href="#source">Source</a>
         <a class="nav-github" href="https://github.com/ng643/ps5-releases-ng643" rel="noopener">GitHub</a>
@@ -148,6 +150,177 @@
       </div>
     </section>
 
+    <section class="section wrap" id="playden" aria-labelledby="playden-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Playden — firmware 14.00 game launch fix</p>
+          <h2 id="playden-title">Playden FAKE77031 folder &amp; kit helper fix</h2>
+        </div>
+      </div>
+
+      <div class="notice" role="note">
+        <strong>Read this before installing:</strong>
+        Do <strong>NOT</strong> click <strong>"Reinstall kit"</strong> in Playden Settings — it downloads upstream's unpatched kit from GitHub and brings the game crashes back.
+        Do <strong>NOT</strong> click <strong>"Download and install"</strong> on Playden app self-update prompts — updating Playden overwrites the patched helpers. Keep Playden on <strong>0.13.0</strong>.
+        Do <strong>NOT</strong> delete <code>/data/playden</code> or <code>/data/homebrew/FAKE78xxx</code> after patching.
+        <br><br>
+        What this fixes: Playden itself opens on 14.00, downloads games and creates <code>FAKE78xxx</code> home tiles, but opening a game tile crashes with <code>SIGSYS</code> (<code>helper_errno=54</code>, <code>per-game-bootstrap</code>). The kit's per-game <code>lapy.elf</code> was built with a pre-v0.45 payload SDK and exits before <code>main()</code> on 14.00. Stock Playden 0.13.0's own <code>lapy.elf</code>, <code>title-remover.elf</code> and <code>self-update-relaunch.elf</code> also lacked 14.00 support; all four are rebuilt here with 14.00–14.23 SDK support.
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <p class="card-kicker">App folder for /data/homebrew</p>
+              <h3>Playden FAKE77031 folder</h3>
+            </div>
+            <span class="badge">14.00 fix</span>
+          </div>
+          <p class="card-copy">Unzip and FTP the <code>FAKE77031/</code> folder into <code>/data/homebrew/</code> for folder mounting with ShadowMountPlus. Includes fixed <code>lapy.elf</code>, <code>title-remover.elf</code>, <code>self-update-relaunch.elf</code>, and <code>eboot.bin</code> with its kit-manifest pin updated so Playden keeps the patched kit installed.</p>
+          <div class="file-meta">
+            <div class="meta-row"><span class="label">File</span><span><code>Playden-FAKE77031-folder.zip</code></span></div>
+            <div class="meta-row"><span class="label">Size</span><span>60,703,137 bytes</span></div>
+            <div class="meta-row"><span class="label">SHA-256</span><code class="hash">06aa3bd45fe32ff664bb6db9942aa1882af9b4dc8195d71834319b388dec0581</code></div>
+          </div>
+          <div class="card-actions">
+            <a class="button button-primary" href="https://github.com/ng643/ps5-releases-ng643/releases/download/playden-14.00-lapyfix/Playden-FAKE77031-folder.zip">Download FAKE77031 folder (.zip)</a>
+            <a class="button button-quiet" href="https://github.com/ng643/ps5-releases-ng643/releases/tag/playden-14.00-lapyfix" rel="noopener">Release notes</a>
+          </div>
+          <p class="card-foot">
+            <a href="https://github.com/ng643/ps5-releases-ng643/releases/download/playden-14.00-lapyfix/Playden-FAKE77031-14.00-CORRESPONDING-SOURCE.zip">Corresponding source (GPL-3.0)</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://github.com/ng643/ps5-releases-ng643/releases/download/playden-14.00-lapyfix/Playden-SHA256SUMS.txt">SHA256SUMS</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <p class="card-kicker">Kit per-game lapy fix</p>
+              <h3>Playden kit lapy fix (FTP script)</h3>
+            </div>
+            <span class="badge">~20s over FTP</span>
+          </div>
+          <p class="card-copy">Patches an already-installed Playden kit (<code>0.42</code> or <code>0.48</code>) in place over FTP without re-downloading the kit. Updates kit <code>lapy.elf</code>, <code>lapy-manifest.json</code>, recomputes <code>files_sha256</code> in <code>manifest.json</code>, and updates <code>lapy.elf</code> in all existing <code>/data/homebrew/FAKE78xxx/</code> game folders.</p>
+          <div class="file-meta">
+            <div class="meta-row"><span class="label">File</span><span><code>Playden-kit-lapy-fix.zip</code></span></div>
+            <div class="meta-row"><span class="label">Size</span><span>55,689 bytes</span></div>
+            <div class="meta-row"><span class="label">SHA-256</span><code class="hash">4e69bbfc0e2cd77b084de32bc4ecf1854308f8f3fa2bc114ab9daa06d1a7a9bd</code></div>
+          </div>
+          <div class="card-actions">
+            <a class="button button-primary" href="https://github.com/ng643/ps5-releases-ng643/releases/download/playden-14.00-lapyfix/Playden-kit-lapy-fix.zip">Download kit lapy fix (.zip)</a>
+            <a class="button button-quiet" href="https://github.com/ng643/ps5-releases-ng643/releases/tag/playden-14.00-lapyfix" rel="noopener">Full instructions</a>
+          </div>
+          <p class="card-foot">
+            Includes <code>deploy_to_ps5.py</code>, <code>lapy.elf</code>, <code>lapy-manifest.json</code>, <code>README.txt</code>, and <code>lapy</code> license.
+          </p>
+        </article>
+      </div>
+
+      <div class="source-panel">
+        <p><strong>Step-by-step</strong></p>
+        <ul class="source-list">
+          <li>
+            <strong>Prerequisites on PS5</strong>
+            <span>Jailbroken 14.00 console kept offline from Sony updates. kstuff running (load kstuff first and wait for <code>FPKG patch installed successfully</code>), <strong>elfldr on port 9021</strong>, ShadowMountPlus loaded, and an FTP server running (<code>zftpd</code> port <code>2121</code> or port <code>2120</code>).</span>
+          </li>
+          <li>
+            <strong>Already have Playden + kit installed?</strong>
+            <span>Unzip <code>Playden-kit-lapy-fix.zip</code> on your PC (Python 3), close Playden on PS5, and run <code>python deploy_to_ps5.py &lt;PS5_IP&gt;</code> (optional <code>--port 2121</code>). Then also upload our <code>FAKE77031</code> folder from the other zip to <code>/data/homebrew/FAKE77031</code> so <code>eboot.bin</code> pins the patched kit. Fully close and reopen Playden.</span>
+          </li>
+          <li>
+            <strong>Fresh install with FAKE77031 folder</strong>
+            <span>FTP <code>FAKE77031/</code> to <code>/data/homebrew/</code> so the binary is <code>/data/homebrew/FAKE77031/eboot.bin</code> (watch out: <strong>no double-nested</strong> <code>FAKE77031/FAKE77031/</code>). Set FTP permissions to <code>777</code> (or <code>755</code>) on <code>eboot.bin</code> and <code>sce_module/libc.prx</code> (missing execute bit causes <code>CE-107750-0</code>) and <code>755</code> on <code>.elf</code> files. ShadowMountPlus adds the tile within ~10s. Open Playden once to let it install its normal runtime kit, then close Playden and run <code>deploy_to_ps5.py</code> once from <code>Playden-kit-lapy-fix.zip</code> to patch the kit's per-game <code>lapy</code>.</span>
+          </li>
+          <li>
+            <strong>After patching</strong>
+            <span>Fully close Playden and start it from Home. If a game tile says <em>"Waiting for the PS5"</em> or refuses to open from the tile, launch it once from inside Playden so it republishes <code>/data/playden/title-rule/allow-list</code>, and reload ShadowMountPlus if Home tiles are missing.</span>
+          </li>
+        </ul>
+        <p class="small">
+          Verified statically (all four helper ELFs contain <code>0x14000000</code>–<code>0x14230000</code> SDK firmware cases; stock helpers stopped at <code>0x13600000</code>; patched <code>manifest.json</code> passes Playden's kit manifest consistency rules; <code>eboot.bin</code> pin patched byte-exactly). Not yet run end-to-end on a live 14.00 console here. <code>lapy</code> helper source is MIT licensed from commit <code>66ab4f1</code> of PS5-Lapy-JB-Daemon; corresponding source is attached to the release.
+        </p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="fgng" aria-labelledby="fgng-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Frame generation — firmware 14.23</p>
+          <h2 id="fgng-title">FGNG 14.23 builds for GTA VI</h2>
+        </div>
+      </div>
+
+      <div class="notice" role="note">
+        <strong>Firmware and game version matter:</strong>
+        Official FGNG 1.0.0 release ELFs only know GTA VI <code>01.002.001</code>. For GTA VI <code>01.003.001</code> use the <code>01.003.001</code> build on the right.
+        Both sets of ELFs here were originally built with SDK v0.50 (or older), whose <code>crt1</code> <code>__kernel_init</code> exits before <code>main()</code> on 14.23; these are patched to start on 14.23 without changing any game profiles, patches or shaders.
+        <strong>Usage:</strong> close GTA VI, send the ELF once per boot to port <code>9021</code>, then launch GTA VI. Menu: <strong>Pause → Settings → FGNG Settings</strong>.
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <p class="card-kicker">Official FGNG 1.0.0 ported</p>
+              <h3>FGNG 14.23 · 01.002.001</h3>
+            </div>
+            <span class="badge">01.002.001</span>
+          </div>
+          <p class="card-copy">Contains <code>ps5-fg-ng-1.0.0-1423.elf</code> (MOTION + FSR3, recommended) and <code>ps5-fg-ng-1.0.0-lsfg4-1423.elf</code> (LSFG4 build). Based on official Swordpdf release v1.0.0 ELFs. Supports GTA VI <code>01.002.001</code> only.</p>
+          <div class="file-meta">
+            <div class="meta-row"><span class="label">File</span><span><code>ps5-fg-ng-14.23-port.zip</code></span></div>
+            <div class="meta-row"><span class="label">Size</span><span>1,113,610 bytes</span></div>
+            <div class="meta-row"><span class="label">SHA-256</span><code class="hash">426c1f206a687d8332ecbc3c3d5538e16d8f53555bf8d068e0cf5b7a46a560f7</code></div>
+          </div>
+          <div class="card-actions">
+            <a class="button button-primary" href="https://github.com/ng643/ps5-releases-ng643/releases/download/fgng-14.23-builds/ps5-fg-ng-14.23-port.zip">Download FGNG 01.002.001 (.zip)</a>
+            <a class="button button-quiet" href="https://github.com/ng643/ps5-releases-ng643/releases/tag/fgng-14.23-builds" rel="noopener">Release notes</a>
+          </div>
+          <p class="card-foot">
+            <a href="https://github.com/ng643/ps5-releases-ng643/releases/download/fgng-14.23-builds/FGNG-14.23-SOURCE-AND-PATCH.zip">Source and patch scripts</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://github.com/Swordpdf/ps5-fgng" rel="noopener">Upstream FGNG</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <p class="card-kicker">Multi-version FGNG ported</p>
+              <h3>FGNG 14.23 · 01.003.001</h3>
+            </div>
+            <span class="badge">01.003.001</span>
+          </div>
+          <p class="card-copy">Main ELF <code>FGNG-GTA6-1.003.001-14.23.elf</code> (MOTION + FSR3, no pack needed) supports <code>PPSA01547</code> <code>01.003.001</code>, <code>PPSA38500</code> <code>01.003.001</code> and <code>PPSA38500</code> <code>01.002.001</code>. Zip also includes the LSFG4 variant build.</p>
+          <div class="file-meta">
+            <div class="meta-row"><span class="label">File</span><span><code>FGNG-1.003.001-14.23.zip</code></span></div>
+            <div class="meta-row"><span class="label">Size</span><span>1,157,004 bytes</span></div>
+            <div class="meta-row"><span class="label">SHA-256</span><code class="hash">f43f7f42761f3bd3a26c6cf8c4bebc21d9f2b18eb90900a9bf64cfe380a089b5</code></div>
+          </div>
+          <div class="card-actions">
+            <a class="button button-primary" href="https://github.com/ng643/ps5-releases-ng643/releases/download/fgng-14.23-builds/FGNG-1.003.001-14.23.zip">Download FGNG 01.003.001 (.zip)</a>
+            <a class="button button-quiet" href="https://github.com/ng643/ps5-releases-ng643/releases/download/fgng-14.23-builds/FGNG-1.003.001-14.23.elf">Standalone ELF (.elf)</a>
+          </div>
+          <p class="card-foot">
+            <a href="https://github.com/ng643/ps5-releases-ng643/releases/download/fgng-14.23-builds/FGNG-14.23-SOURCE-AND-PATCH.zip">Source and patch scripts</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://github.com/ng643/ps5-releases-ng643/releases/download/fgng-14.23-builds/FGNG-SHA256SUMS.txt">SHA256SUMS</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://github.com/Swordpdf/ps5-fgng/pull/301" rel="noopener">My FGNG PR #301</a>
+          </p>
+        </article>
+      </div>
+
+      <div class="source-panel">
+        <p class="small">
+          Single standalone <code>01.003.001</code> ELF SHA-256: <code class="hash">ee798d043c7678147ff1fd760d9ea4720f4961344420de59ed4356f04dcb5b51</code>
+          <br>
+          LSFG 4 (<code>LOSSLESS</code> / <code>lsfg4</code>) generator requires generating <code>lsfg4.ngp</code> from your own Lossless Scaling 4 copy and placing it at <code>/data/ps5-fg-ng/lsfg4.ngp</code> before starting GTA VI (pack is not distributed here — never share it). MOTION and FSR3 work without any extra pack. Patched FGNG ELFs have only <code>__kernel_init</code> firmware switch changes (53 and 19 bytes respectively); branch routing was verified statically across firmware values. Not yet run on a live 14.23 console here. FGNG is GPL-3.0 by Swordpdf, bsk193, jamesst20 and contributors; source and patch scripts are included in the release.
+        </p>
+      </div>
+    </section>
+
     <section class="section wrap" id="tested" aria-labelledby="tested-title">
       <div class="section-head">
         <div>
@@ -213,7 +386,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>Maintained by Rithik Janarthanan <a href="https://github.com/ng643" rel="noopener">@ng643</a>.</p>
-      <p>Not affiliated with Sony Interactive Entertainment, EchoStretch, mja00, or Drakmor. Use at your own risk.</p>
+      <p>Not affiliated with Sony Interactive Entertainment, EchoStretch, mja00, Drakmor, Playden, or the FGNG authors. Use at your own risk.</p>
     </div>
   </footer>
 </body>

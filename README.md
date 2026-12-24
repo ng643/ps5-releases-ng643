@@ -13,6 +13,35 @@ Download page and release files for the PS5 builds I use on my console.
 
 Checksums for the binaries and source archives are in [`docs/downloads/SHA256SUMS.txt`](docs/downloads/SHA256SUMS.txt).
 
+### Playden 14.00 per-game lapy fix and FAKE77031 folder
+
+Release: https://github.com/ng643/ps5-releases-ng643/releases/tag/playden-14.00-lapyfix
+
+| File | Size | SHA-256 |
+| --- | ---: | --- |
+| [`Playden-FAKE77031-folder.zip`](https://github.com/ng643/ps5-releases-ng643/releases/download/playden-14.00-lapyfix/Playden-FAKE77031-folder.zip) (`FAKE77031/` folder for `/data/homebrew`) | 60,703,137 bytes | `06aa3bd45fe32ff664bb6db9942aa1882af9b4dc8195d71834319b388dec0581` |
+| [`Playden-kit-lapy-fix.zip`](https://github.com/ng643/ps5-releases-ng643/releases/download/playden-14.00-lapyfix/Playden-kit-lapy-fix.zip) (patches installed kit over FTP in ~20s via `deploy_to_ps5.py`) | 55,689 bytes | `4e69bbfc0e2cd77b084de32bc4ecf1854308f8f3fa2bc114ab9daa06d1a7a9bd` |
+
+Fixes Playden 14.00 game tiles crashing with `SIGSYS` / `helper_errno=54` / `per-game-bootstrap` while Playden itself opens fine. Per-game `lapy.elf` and Playden's stock `lapy.elf` / `title-remover.elf` / `self-update-relaunch.elf` were built against pre-v0.45 SDK and exited before `main()` on 14.00.
+
+**Rules when using this fix:**
+- **DO NOT click "Reinstall kit"** in Playden Settings — it re-downloads upstream's unpatched kit and brings the crashes back.
+- **DO NOT click "Download and install" on Playden app self-updates** — updating Playden replaces the patched `FAKE77031` helpers. Keep Playden on `0.13.0`.
+- Fully close and reopen Playden after patching.
+- Requirements: kstuff loaded, elfldr on port 9021, ShadowMountPlus loaded, FTP server running.
+- Fresh folder install: FTP `FAKE77031/` to `/data/homebrew/FAKE77031` (no double nesting `FAKE77031/FAKE77031`), set `777`/`755` on `eboot.bin` and `sce_module/libc.prx` (avoids `CE-107750-0`), open Playden once to let it install its normal kit, close Playden, then run `python deploy_to_ps5.py <PS5_IP>` from `Playden-kit-lapy-fix.zip` once.
+
+### FGNG (FrameGen NextGeneration) 14.23 builds
+
+Release: https://github.com/ng643/ps5-releases-ng643/releases/tag/fgng-14.23-builds
+
+| File | Supports GTA VI | SHA-256 |
+| --- | --- | --- |
+| [`ps5-fg-ng-14.23-port.zip`](https://github.com/ng643/ps5-releases-ng643/releases/download/fgng-14.23-builds/ps5-fg-ng-14.23-port.zip) | `01.002.001` (official FGNG 1.0.0 MOTION/FSR3 + LSFG4) | `426c1f206a687d8332ecbc3c3d5538e16d8f53555bf8d068e0cf5b7a46a560f7` |
+| [`FGNG-1.003.001-14.23.zip`](https://github.com/ng643/ps5-releases-ng643/releases/download/fgng-14.23-builds/FGNG-1.003.001-14.23.zip) | `01.003.001` (`PPSA01547` / `PPSA38500`) and `01.002.001` (`PPSA38500`) | `f43f7f42761f3bd3a26c6cf8c4bebc21d9f2b18eb90900a9bf64cfe380a089b5` |
+
+Close GTA VI, send the ELF once per boot to port `9021`, then start GTA VI (menu: Pause → Settings → FGNG Settings). Source and patch scripts are attached to the release (`FGNG-14.23-SOURCE-AND-PATCH.zip`, GPL-3.0).
+
 ## Compatibility and tested setup
 
 - kstuff-ng works on PS5 firmware 14.00 and 14.10 TestKit
